@@ -1,11 +1,11 @@
 <!DOCTYPE html>
-<html lang="ru">
+<html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <link rel="manifest" href="manifest.json">
   <link rel="icon" href="ooc_icon-512.png">
-  <title>OOC — язык программирование</title>
+  <title>OOC — a programming language</title>
   <style>
     * { box-sizing: border-box; }
     body { font-family: "Segoe UI", sans-serif; background: #1e1e28; color: #eee;
@@ -35,65 +35,70 @@
   <div class="wrap">
 
     <h1><span class="braces">{</span> OOC <span class="braces">}</span></h1>
-    <p class="tagline">Простой интерпретируемый язык программирования для новичков</p>
+    <p class="tagline">A simple interpreted programming language for beginners</p>
 
     <div class="card">
-      <h2>Что такое OOC</h2>
-      <p>OOC — это собственный язык программирования со своим интерпретатором,
-         написанным на Java. Синтаксис прост и понятен: команды читаются почти
-         как обычный текст, а запустить код можно в один клик.</p>
-      <pre>printers("Привет!")</pre>
+      <h2>What is OOC</h2>
+      <p>OOC is a custom programming language with its own interpreter,
+         written in Java. The syntax is simple and clear: commands read
+         almost like plain text, and you can run your code in one click.</p>
+      <pre>printers("Hello!")</pre>
     </div>
 
     <div class="card">
-      <h2>Скачать установщик</h2>
-      <p>Актуальная версия: <b>OOC Install 1.1</b>. Один exe-файл, Python не нужен — всё уже внутри.</p>
-      <a class="btn" href="OOC Install 1.1.exe" download>⬇ Скачать OOC Install 1.1</a>
+      <h2>Download the installer</h2>
+      <p>Current version: <b>OOC Install 1.1</b>. One exe file, no Python needed — everything is already inside.</p>
+      <a class="btn" href="OOC Install 1.1.exe" download>⬇ Download OOC Install 1.1</a>
     </div>
 
     <div class="card">
-      <h2>Версии установщика</h2>
+      <h2>Installer versions</h2>
       <div class="ver">
-        <b>OOC Install 1.1</b> <span class="date">— актуальная</span>
+        <b>OOC Install 1.1</b> <span class="date">— current</span>
         <ul>
-          <li>Проверка Java при запуске: если JDK нет, установщик сам даёт ссылку на скачивание</li>
-          <li>Исправлены ошибки установки</li>
+          <li>Java check on startup: if the JDK is missing, the installer gives you a download link</li>
+          <li>Fixed installation bugs</li>
         </ul>
       </div>
       <div class="ver">
-        <b>OOC Install 1.0</b> <span class="date">— первый релиз</span>
+        <b>OOC Install 1.0</b> <span class="date">— first release</span>
         <ul>
-          <li>Первая версия установщика</li>
-          <li>Установка интерпретатора OOC на компьютер</li>
+          <li>First version of the installer</li>
+          <li>Installs the OOC interpreter on your computer</li>
         </ul>
       </div>
     </div>
 
     <div class="card">
-      <h2>Как установить</h2>
+      <h2>How to install</h2>
       <ol>
-        <li>Скачай <code>OOC Install 1.1.exe</code> кнопкой выше.</li>
-        <li>Запусти файл двойным кликом.</li>
-        <li>Если Windows спросит про «неизвестного издателя» — нажми
-            «Подробнее» → «Выполнить в любом случае».</li>
-        <li>Установщик сам проверит Java: если её нет — даст ссылку на JDK.</li>
-        <li>После установки запускай OOC из меню «Пуск».</li>
+        <li>Download <code>OOC Install 1.1.exe</code> using the button above.</li>
+        <li>Run the file with a double click.</li>
+        <li>If Windows warns you about an "unknown publisher", click
+            "More info" → "Run anyway".</li>
+        <li>The installer will check for Java: if the JDK is missing, it will give you a link.</li>
+        <li>After installation, launch OOC from the Start menu.</li>
       </ol>
     </div>
 
     <div class="card">
-      <h2>Работает офлайн</h2>
-      <p>Этот сайт — PWA: после первого открытия он сохраняется в кэш и открывается
-         даже без интернета. Установщик тоже попадает в кэш, так что скачать его
-         можно будет и офлайн — если уже открывал сайт хотя бы раз.</p>
+      <h2>Works offline</h2>
+      <p>This site is a PWA: after the first visit it is saved to the cache and opens
+         even without internet. The installer is cached too, so you can download it
+         offline — if you have opened this site at least once before.</p>
     </div>
 
-    <p id="status">Проверяем сеть...</p>
+    <p id="status">Checking network...</p>
   </div>
 
   <script>
     if ("serviceWorker" in navigator) {
       navigator.serviceWorker.register("sw.js");
+    }
+    function updateStatus() {
+      document.getElementById("status").textContent = navigator.onLine
+        ? "You are online ✅"
+        : "You are offline — but the site fully works 🔌";
     }
     window.addEventListener("online", updateStatus);
     window.addEventListener("offline", updateStatus);
@@ -101,4 +106,3 @@
   </script>
 </body>
 </html>
-
