@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="ooc_icon-512.png">
+  <title>OOC — язык программирование</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { font-family: "Segoe UI", sans-serif; background: #1e1e28; color: #eee;
+           margin: 0; min-height: 100vh; }
+    .wrap { max-width: 760px; margin: 0 auto; padding: 40px 20px; }
+    h1 { color: #ff8c00; font-size: 2.4em; margin: 0; }
+    h1 .braces { color: #fff; }
+    h2 { color: #ffa330; margin-top: 0; }
+    .tagline { color: #999; margin-top: 6px; }
+    .card { background: #2a2a38; border-radius: 14px; padding: 24px; margin: 24px 0;
+            border: 1px solid #3a3a4c; }
+    .btn { display: inline-block; background: #ff8c00; color: #1e1e28;
+           font-weight: bold; padding: 14px 28px; border-radius: 10px;
+           text-decoration: none; font-size: 1.1em; }
+    .btn:hover { background: #ffa330; }
+    code, pre { background: #16161e; border-radius: 8px; }
+    code { padding: 2px 6px; }
+    pre { padding: 14px; overflow-x: auto; color: #ffd9a0; }
+    #status { color: #888; font-size: 0.9em; margin-top: 30px; }
+    ol li, ul li { margin: 8px 0; }
+    .ver { border-left: 3px solid #ff8c00; padding-left: 14px; margin: 14px 0; }
+    .ver b { color: #ffa330; }
+    .ver .date { color: #888; font-size: 0.85em; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+
+    <h1><span class="braces">{</span> OOC <span class="braces">}</span></h1>
+    <p class="tagline">Простой интерпретируемый язык программирования для новичков</p>
+
+    <div class="card">
+      <h2>Что такое OOC</h2>
+      <p>OOC — это собственный язык программирования со своим интерпретатором,
+         написанным на Java. Синтаксис прост и понятен: команды читаются почти
+         как обычный текст, а запустить код можно в один клик.</p>
+      <pre>printers("Привет!")</pre>
+    </div>
+
+    <div class="card">
+      <h2>Скачать установщик</h2>
+      <p>Актуальная версия: <b>OOC Install 1.1</b>. Один exe-файл, Python не нужен — всё уже внутри.</p>
+      <a class="btn" href="OOC Install 1.1.exe" download>⬇ Скачать OOC Install 1.1</a>
+    </div>
+
+    <div class="card">
+      <h2>Версии установщика</h2>
+      <div class="ver">
+        <b>OOC Install 1.1</b> <span class="date">— актуальная</span>
+        <ul>
+          <li>Проверка Java при запуске: если JDK нет, установщик сам даёт ссылку на скачивание</li>
+          <li>Исправлены ошибки установки</li>
+        </ul>
+      </div>
+      <div class="ver">
+        <b>OOC Install 1.0</b> <span class="date">— первый релиз</span>
+        <ul>
+          <li>Первая версия установщика</li>
+          <li>Установка интерпретатора OOC на компьютер</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Как установить</h2>
+      <ol>
+        <li>Скачай <code>OOC Install 1.1.exe</code> кнопкой выше.</li>
+        <li>Запусти файл двойным кликом.</li>
+        <li>Если Windows спросит про «неизвестного издателя» — нажми
+            «Подробнее» → «Выполнить в любом случае».</li>
+        <li>Установщик сам проверит Java: если её нет — даст ссылку на JDK.</li>
+        <li>После установки запускай OOC из меню «Пуск».</li>
+      </ol>
+    </div>
+
+    <div class="card">
+      <h2>Работает офлайн</h2>
+      <p>Этот сайт — PWA: после первого открытия он сохраняется в кэш и открывается
+         даже без интернета. Установщик тоже попадает в кэш, так что скачать его
+         можно будет и офлайн — если уже открывал сайт хотя бы раз.</p>
+    </div>
+
+    <p id="status">Проверяем сеть...</p>
+  </div>
+
+  <script>
+    if ("serviceWorker" in navigator) {
+      navigator.serviceWorker.register("sw.js");
+    }
+    window.addEventListener("online", updateStatus);
+    window.addEventListener("offline", updateStatus);
+    updateStatus();
+  </script>
+</body>
+</html>
+
